@@ -81,3 +81,11 @@ dialog :focus-visible{outline-color:var(--bg);outline-offset:-3px}dialog iframe{
 /* All larger headings use the theme heading font */
 .half h3,.how h3,.partners h2{font-family:'Germania One',serif;font-weight:400}
 .half h3{font-size:26px;line-height:32px}.how h3{font-size:25px;line-height:30px}.partners h2{font-size:30px;line-height:36px}
+/* Location map */
+.map{position:relative;margin:0;align-self:start;border-radius:5px;overflow:hidden}.map img{display:block}
+.map ol{position:absolute;inset:0;margin:0}.map li{position:absolute;display:flex;align-items:center;gap:6px;transform:translate(-15px,-50%);white-space:nowrap}
+.map b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-content:center;font-size:14px;line-height:1;font-weight:600;border:2px solid #fff}
+.map li span{background:var(--bg);color:var(--ink);padding:5px 10px;border-radius:4px;font-size:13px;line-height:18px;font-weight:500}.map .on b{background:var(--accent)}.map .on span{background:var(--accent);color:#fff;font-weight:600}
+.map .in{position:relative}.gm{display:inline-block;margin-top:8px;padding:11px 0;font-size:14px;font-weight:600;color:var(--accent);text-underline-offset:4px}.gm:hover{color:#9A4724}
+.map small{position:absolute;right:0;bottom:0;background:rgba(243,235,221,.9);padding:2px 8px;font-size:11px;line-height:16px}.loc p+p{margin-top:14px}
+@media(max-width:600px){.map .in{width:200%;margin-left:-58%}.map img{max-width:none;width:100%}}
