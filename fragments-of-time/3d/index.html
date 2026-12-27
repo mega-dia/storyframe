@@ -61,7 +61,8 @@ async function show(m){
 pick.forEach(b=>b.addEventListener('click',()=>show(b.dataset.m)));
 mv.addEventListener('load',()=>msg.hidden=true);
 mv.addEventListener('error',()=>{msg.textContent='The 3D model could not be loaded. Reload the page to try again.';msg.hidden=false});
-show('inside-outside');
+addEventListener('message',e=>{const m=String(e.data).replace('show-3d:','');if(e.source===parent&&MODELS[m])show(m)});
+show(MODELS[location.hash.slice(1)]?location.hash.slice(1):'inside-outside');
 if(!stage.requestFullscreen)full.hidden=true;
 full.addEventListener('click',()=>stage.requestFullscreen());
 </script>

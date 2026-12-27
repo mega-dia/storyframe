@@ -4,6 +4,7 @@ document.querySelectorAll('a[href^="3d/"]').forEach(a => a.addEventListener("cli
   if (e.ctrlKey || e.metaKey || e.shiftKey || !viewer.showModal) return;
   e.preventDefault();
   if (!frame.src) frame.src = a.href;
+  else if (a.hash) frame.contentWindow.postMessage("show-3d:" + a.hash.slice(1), "*");
   viewer.showModal();
   document.body.classList.add("locked");
 }));
