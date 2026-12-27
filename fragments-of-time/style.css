@@ -78,3 +78,6 @@ dialog :focus-visible{outline-color:var(--bg);outline-offset:-3px}dialog iframe{
 @media(max-width:960px){.facts,.cards{grid-template-columns:1fr 1fr}.half,.heritage,.loc,.src{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:1fr 1fr;align-items:start}.how{grid-column:1/-1;margin:12px 0 0}.shot{min-height:0}.shot img{position:static;height:auto;aspect-ratio:406/424}.heritage>div{padding:0}.coll{grid-template-columns:1fr 1fr}.loc{gap:24px}}
 @media(max-width:600px){dialog{width:100vw;height:100dvh;border-radius:0}.vbar{padding-left:20px}.facts,.cards,.coll,.ft,.exp{grid-template-columns:minmax(0,1fr)}.facts,.cards{gap:12px}nav{gap:0 18px}html{scroll-padding-top:120px}.hero{min-height:600px}.logo,.logo.tall{width:140px;height:84px}body{font-size:16px;line-height:25px}.cards p{line-height:24px}}
 @media(prefers-reduced-motion:reduce){.shot img{transition:none}.shot:hover img,.shot:hover canvas{transform:none}html{scroll-behavior:auto}}
+/* All larger headings use the theme heading font */
+.half h3,.how h3,.partners h2{font-family:'Germania One',serif;font-weight:400}
+.half h3{font-size:26px;line-height:32px}.how h3{font-size:25px;line-height:30px}.partners h2{font-size:30px;line-height:36px}
