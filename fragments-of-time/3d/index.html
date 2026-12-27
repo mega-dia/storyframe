@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bunker in 3D: Fragments of time</title>
+<meta name="description" content="Explore two 3D models of the former bunkers of Liepāja, Latvia.">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;background:#3B2A1E;color:#F3EBDD;overflow:hidden}
+.top,.low{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px clamp(16px,3vw,40px)}
+.top a{font-weight:500;padding:11px 0;text-underline-offset:4px}
+.pick{display:flex;gap:8px}
+button{font:600 14px/18px Inter,Arial,sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:5px;background:#4D3A2C;color:#F3EBDD;cursor:pointer}
+button:hover{background:#5E4838}button[aria-pressed=true]{background:#B5562E;color:#fff}
+:focus-visible{outline-color:#F3EBDD}
+.stage{flex:1;min-height:0;position:relative;background:#2B1F16}
+model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#B5562E}
+.msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-size:16px;line-height:24px;pointer-events:none}
+.msg[hidden]{display:none}
+.low{border:0}.low p{color:#CDB89A;margin:0}
+.in-overlay .top{display:none}.in-overlay .low .pick{order:-1}
+.stage:fullscreen{background:#2B1F16}
+</style>
+<script type="module" src="model-viewer.min.js"></script>
+</head>
+<body>
+<header class="top"><a href="../index.html#experience">Back to Fragments of time</a>
+<div class="pick" role="group" aria-label="Choose a model"><button type="button" data-m="inside-outside" aria-pressed="true">Model 1</button><button type="button" data-m="outside" aria-pressed="false">Model 2</button></div></header>
+<main class="stage" id="stage">
+<model-viewer id="mv" camera-orbit="-45deg 65deg 70%" min-camera-orbit="auto auto 10%" camera-controls touch-action="none" shadow-intensity="1" interaction-prompt="none" alt="Interactive 3D model of a bunker in Liepāja"></model-viewer>
+<p class="msg" id="msg" role="status">Loading the 3D model</p>
+</main>
+<footer class="low"><p>Drag to rotate and scroll to zoom. Touch works too.</p><button type="button" id="full">Fullscreen</button></footer>
+<script type="module">
+// Inside the overlay on the case study page: no top bar, model buttons move to the bottom bar
+if(window.parent!==window){
+  document.documentElement.classList.add('in-overlay');
+  document.querySelector('.low').prepend(document.querySelector('.pick'));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)parent.postMessage('close-3d','*')});
+}
+await customElements.whenDefined('model-viewer');
+const mv=document.getElementById('mv'),msg=document.getElementById('msg'),full=document.getElementById('full'),stage=document.getElementById('stage');
+const pick=document.querySelectorAll('[data-m]');
+// Start angle and description of each model
+const MODELS={
+  'inside-outside':{angle:'-45deg 65deg',phone:85,alt:'Interactive 3D model of a collapsed bunker in Liepāja, inside and outside'},
+  'outside':{angle:'150deg 68deg',phone:100,alt:'Interactive 3D model of a bunker in Liepāja, seen from outside, without colour'}
+};
+const orbit=m=>MODELS[m].angle+' '+(innerWidth<700?MODELS[m].phone:70)+'%';
+let now='';
+async function show(m){
+  if(m===now)return;now=m;
+  pick.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  msg.textContent='Loading the 3D model';msg.hidden=false;
+  mv.alt=MODELS[m].alt;mv.cameraOrbit=orbit(m);mv.cameraTarget='auto auto auto';mv.src=m+'.glb';
+  await mv.updateComplete;mv.jumpCameraToGoal();
+}
+pick.forEach(b=>b.addEventListener('click',()=>show(b.dataset.m)));
+mv.addEventListener('load',()=>msg.hidden=true);
+mv.addEventListener('error',()=>{msg.textContent='The 3D model could not be loaded. Reload the page to try again.';msg.hidden=false});
+show('inside-outside');
+if(!stage.requestFullscreen)full.hidden=true;
+full.addEventListener('click',()=>stage.requestFullscreen());
+</script>
+</body></html>
